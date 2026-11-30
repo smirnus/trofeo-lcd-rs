@@ -21,6 +21,7 @@ mod cards_spectrum;
 mod cpu_freq;
 mod cpu_sensor;
 mod deepcool;
+mod discord; // (fork) Discord voice, adapted from Overlayed (AGPL-3.0)
 mod foreground;
 mod game_info;
 mod fps_etw;
@@ -2103,6 +2104,7 @@ fn fps_diag_run(secs: u64, config_fps_source: fps_etw::FpsSource, config_driver_
 }
 
 fn main() -> anyhow::Result<()> {
+    discord::start(); // (fork)
     let diag_mode = std::env::args().any(|a| a == "--diag");
     let lcd_test = std::env::args().any(|a| a == "--lcd-test");
     let lcd_test_loop = std::env::args().any(|a| a == "--lcd-test-loop");

@@ -29,6 +29,8 @@ pub mod spectrum_cards;
 mod drives;
 /// `cards_cpu_threads`: one bar per logical processor in the CPU card of `cards`.
 mod cpu_threads;
+/// (fork) Discord card, GPU hotspot in `cards`, DRIVERS: see `dash/fork.rs`.
+mod fork;
 
 // ------------------------------------------------------------------ settings
 
@@ -96,10 +98,11 @@ pub enum PKind {
     SpectrumMix,
     SpectrumMix2,
     Drives,
+    Discord, // (fork)
 }
 
 impl PKind {
-    pub const NAMES: &'static str = "cpu, gpu, ram, fans, net, disk, clock, weather, music, fps, pihole, spectrum, spectrum_l, spectrum_r, spectrum_mix, spectrum_mix_2, drives";
+    pub const NAMES: &'static str = "cpu, gpu, ram, fans, net, disk, clock, weather, music, fps, pihole, spectrum, spectrum_l, spectrum_r, spectrum_mix, spectrum_mix_2, drives, discord";
 
     pub fn parse(s: &str) -> Option<PKind> {
         Some(match s.trim().to_ascii_lowercase().replace(['-', ' '], "_").as_str() {
@@ -120,7 +123,7 @@ impl PKind {
             "spectrum_mix" | "spectrum_m" => PKind::SpectrumMix,
             "spectrum_mix_2" | "spectrum_mix2" => PKind::SpectrumMix2,
             "pihole" | "pi_hole" | "pihole6" | "adblock" => PKind::Pihole,
-            _ => return None,
+            other => return fork::parse_kind(other),
         })
     }
 
@@ -130,7 +133,7 @@ impl PKind {
             PKind::Clock => 1.15,
             PKind::Weather | PKind::Music => 1.1,
             k if spectrum_cards::is_spectrum(k) => 2.3,
-            _ => 1.0,
+            _ => fork::kind_weight(self),
         }
     }
 }
@@ -738,6 +741,7 @@ pub(super) fn panel(kind: PKind, d: &WidgetData, hw: &lhm::Readings, s: &Setting
             p.rings.push(Ring { label: "UP".into(), frac: (d.net_kb.1 / (s.net_max as f64 * 1024.0)) as f32 });
         }
         PKind::Drives => drives::fill_panel(&mut p),
+        PKind::Discord => fork::fill_discord(&mut p),
         PKind::Disk => {
             p.title = i18n::t().disk.to_string();
             let (v, u) = rate_parts(d.disk_mb.0 * 1024.0);
@@ -1250,6 +1254,10 @@ fn card(p: &mut Painter, c: &Ctx, panel: &Panel, idx: usize, (x, y, w, h): (f32,
         drives::draw(p, c, panel, idx, (x, y, h), pad, inner, lbase, lcap, ink, light);
         return;
     }
+    if panel.kind == PKind::Discord {
+        fork::draw_discord(p, c, panel, idx, fork::CardGeom { x, y, h, pad, inner, lbase, ink });
+        return;
+    }
     if panel.kind == PKind::Clock {
         let tw = if p.font == FontStyle::Smooth { W::Medium } else { W::Regular };
         let cap = p.fit(&panel.hero, h * 0.3, inner, tw);
@@ -1755,7 +1763,7 @@ impl DashScreen {
         let hw = lhm::current();
         let secs = env.secs.unwrap_or_else(|| self.started.elapsed().as_secs_f64());
         let ram_pct = if data.total_mb > 0 { data.used_mb as f32 * 100.0 / data.total_mb as f32 } else { 0.0 };
-        let sampled: [(&'static str, Option<f32>); 9] = [
+        let sampled: [(&'static str, Option<f32>); 10] = [
             ("cpu_temp", data.cpu_temp),
             ("cpu_pct", Some(data.cpu_pct)),
             ("gpu_temp", data.gpu_temp.map(|t| t as f32)),
@@ -1765,6 +1773,7 @@ impl DashScreen {
             ("net", Some(data.net_kb.0 as f32)),
             ("disk", Some(data.disk_mb.0 as f32)),
             ("fps", data.fps.map(|f| f as f32)),
+            ("gpu_hotspot", data.gpu_hotspot.map(|t| t as f32)), // (fork)
         ];
         let keep = s.history as usize;
         if env.secs.is_some() {
@@ -1780,7 +1789,7 @@ impl DashScreen {
             Style::Console => (s.console.clone(), s.console_bar.then(|| mk(PKind::Clock))),
         };
         let focus = if style == Style::Console { self.pick_focus(&kinds_flat, data, ram_pct, s, secs) } else { None };
-        let panels: Vec<Panel> = kinds_flat.iter().map(|k| mk(*k)).collect();
+        let panels: Vec<Panel> = kinds_flat.iter().map(|k| fork::finish_panel(mk(*k), style, data, s)).collect();
         let sig = format!("{style:?}|{s:?}|{area:?}|{panels:?}|{clock_panel:?}|{}|{:?}|{focus:?}|{}", self.hist.rev, color_mode, spectrum_cards::revision());
         if sig != self.sig {
             if self.layer.w != aw as usize || self.layer.h != ah as usize {
