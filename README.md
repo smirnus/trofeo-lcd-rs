@@ -1,5 +1,7 @@
 <h1 align="center">trofeo_lcd</h1>
 
+> **This is a fork** of [haven80/trofeo-lcd-rs](https://github.com/haven80/trofeo-lcd-rs), the original project by its author, with a Discord Voice card (adapted from [Overlayed](https://github.com/overlayeddev/overlayed), AGPL-3.0) and a few other additions. Because of the Discord code this fork is licensed under AGPL-3.0; the original project is GPL-3.0-or-later. All credit for the program goes to the original author.
+
 <p align="center"><b>Beautiful screens for your Thermalright Trofeo Vision LCD.</b><br>
 Thirty-three new designs and all the classic screens, a music spectrum you can put anywhere, your Pi-hole statistics, bars that flow, your own layouts and themes — a lightweight, open-source alternative to TRCC.</p>
 
