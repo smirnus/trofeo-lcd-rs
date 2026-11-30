@@ -389,6 +389,7 @@ language = en
 # cards_spectrum_mix2_source, cards_spectrum_mix2_gain, cards_spectrum_mix2_compressor, cards_spectrum_mix2_auto_normalize,
 # cards_spectrum_mix2_fixed_scale, cards_spectrum_mix2_fft, cards_spectrum_mix2_bars, cards_spectrum_mix2_smoothing,
 # cards_spectrum_mix2_min_hz, cards_spectrum_mix2_max_hz
+# cards_history_contrast = 100          # history graph behind the cards, % (0 = hidden, 100 = standard, max 400)
 # layout = orbit
 # orbit = cpu, gpu, ram                 # a cluster of concentric rings per device (1-4)
 # orbit_clock = true                    # the clock block on the right
