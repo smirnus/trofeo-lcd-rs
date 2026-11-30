@@ -293,6 +293,7 @@ pub const PANEL_KINDS: &[(&str, &str, &str)] = &[
     ("spectrum_mix", "Spectrum MIX (left + right)", "Spettro MIX (sinistro + destro)"),
     ("spectrum_mix_2", "Spectrum MIX 2 (left + right)", "Spettro MIX 2 (sinistro + destro)"),
     ("pihole", "Pi-hole (statistics of the network ad blocker)", "Pi-hole (statistiche del blocco pubblicità di rete)"),
+    ("drives", "Drives (used space of each drive letter)", "Unità (spazio usato di ogni lettera)"),
 ];
 
 /// Named colors offered as swatches (all of them are understood by the program).
