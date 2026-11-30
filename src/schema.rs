@@ -774,6 +774,10 @@ pub fn fields() -> Vec<Field> {
         add(Field::new(&k("min_hz"), "dash", &format!("{en}: lowest frequency (Hz)"), &format!("{it}: frequenza minima (Hz)"), int(20, 20000)).def("32").group("cards").restart());
         add(Field::new(&k("max_hz"), "dash", &format!("{en}: highest frequency (Hz)"), &format!("{it}: frequenza massima (Hz)"), int(20, 20000)).def("16000").group("cards").restart());
     }
+    add(Field::new("cards_cpu_threads", "dash", "CPU card: one bar per thread", "Card CPU: una barra per thread", Bool)
+        .def("false")
+        .group("cards")
+        .help("The load of each logical processor next to the CPU value, with the number of cores and threads below", "Il carico di ogni processore logico accanto al valore della CPU, con il numero di core e thread sotto"));
     add(Field::new("orbit", "dash", "Devices", "Dispositivi", Panels { columns: false })
         .def("cpu, gpu, ram")
         .group("orbit")
