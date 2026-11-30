@@ -26,7 +26,7 @@ flip = false
 # Pulls the interface away from the screen edges. "margin" applies to all sides,
 # then you can override a single side. To "lower" the image: margin_top.
 # margin = 0
-margin_top = 30
+margin_top = 0
 # margin_bottom = 0
 # margin_left = 0
 # margin_right = 0

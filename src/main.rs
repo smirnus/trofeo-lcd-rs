@@ -1,3 +1,6 @@
+// (fork) no console window on Windows (the author's `hide_console` hides it after it opens)
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+
 //! Audio visualizer (bar EQ) + system info for the Trofeo Vision 9.16 LCD.
 //!
 //! Displays:
@@ -9,7 +12,7 @@
 //!
 //! FPS is **adaptive**: it drops to the idle FPS (default 2) when no
 //! sound is detected (saving CPU — JPEG encoding + USB sending is the biggest
-//! CPU cost in this program), and rises to the active FPS (default 15) as soon as
+//! CPU cost in this program), and rises to the active FPS (default 25 in this fork) as soon as
 //! sound is present again. All these values + the "silence" threshold can be set via
 //! command-line arguments — run with `--help` for the full list.
 //!
@@ -134,7 +137,7 @@ impl Marquee {
 /// Default CLI argument values (see `Config` & `parse_args`) — all can
 /// be overridden via `--idle-fps`, `--active-fps`, etc.
 const DEFAULT_IDLE_FPS: f32 = 2.0;
-const DEFAULT_ACTIVE_FPS: f32 = 15.0;
+const DEFAULT_ACTIVE_FPS: f32 = 25.0; // (fork) the author's default is 15
 /// Peak time-domain amplitude threshold (0.0-1.0) to be considered "silent".
 /// Pure digital audio (not microphone noise) is usually exactly 0
 /// when silent, so this small threshold is mainly a safeguard against
