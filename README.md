@@ -581,3 +581,13 @@ history and the code structure.
 ## License
 
 [GPL-3.0-or-later](./LICENSE) (follows the referenced upstream project).
+
+## Discord Voice (Windows prototype)
+
+A Discord voice activity card is available in Cards layouts. Add `discord` as a card in the existing `cards` setting, for example:
+
+```ini
+cards = clock | cpu, gpu | ram, disk | discord
+```
+
+The Discord bridge follows the local RPC/OAuth flow adapted from Overlayed 0.6.2. Discord Desktop must be running and the user must authorize the Overlayed application when prompted. The bridge reads channel and participant metadata plus speaking/mute/deafen events only; it does not create a voice-media connection or capture, transmit, record, or analyse audio. See `DISCORD_VOICE_LEIA-ME.txt` for test steps and limitations.

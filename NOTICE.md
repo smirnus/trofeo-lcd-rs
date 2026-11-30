@@ -108,3 +108,7 @@ Starting from the `sukualam/trofeo-lcd` codebase, this fork has:
 None of this would exist without the original reverse-engineering and
 implementation work in the two upstream projects — thank you to their
 authors.
+
+## Discord Voice integration
+
+This distribution includes an adaptation of the Discord RPC voice activity integration from Overlayed 0.6.2 (https://github.com/overlayeddev/overlayed), licensed under AGPL-3.0. See `THIRD_PARTY_NOTICES.md` and `LICENSE`. The adapted implementation is in `src/discord.rs`.
